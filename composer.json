@@ -13,6 +13,10 @@
 			"email": "bartlomiej.kuleszewicz@gmail.com"
 		}
 	],
+	"require": {
+		"php": ">=7.1",
+		"symfony/service-contracts": "^1.1 || ^2.0 || ^3.0"
+	},
 	"autoload": {
 		"psr-4": {
 			"GateKeeper\\": "GateKeeper/",

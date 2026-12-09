@@ -9,8 +9,9 @@ namespace GateKeeper;
 use GateKeeper\Access\AccessInterface;
 use GateKeeper\Item\ItemInterface;
 use GateKeeper\Repository\RepositoryInterface;
+use Symfony\Contracts\Service\ResetInterface;
 
-class GateKeeper
+class GateKeeper implements ResetInterface
 {
 	/**
 	 * @var RepositoryInterface
@@ -67,6 +68,24 @@ class GateKeeper
 		$access->setAttributes($attributes);
 
 		return $access->hasAccess();
+	}
+
+	/**
+	 * Called between units of work of a long-running process, so the item of one check does not leak into the next.
+	 * Accesses are configuration and stay. A resettable repository is reset here too, so callers do not reset it separately.
+	 */
+	public function reset(): void
+	{
+		foreach ($this->accessList as $access)
+		{
+			$access->setObject(null);
+			$access->setAttributes([]);
+		}
+
+		if ($this->repository instanceof ResetInterface)
+		{
+			$this->repository->reset();
+		}
 	}
 
 	/**
