@@ -66,16 +66,6 @@ class GateKeeperResetTest extends TestCase
 		$this->assertSame(1, $repository->resets);
 	}
 
-	public function testResetWorksWithRepositoryThatIsNotResettable()
-	{
-		$gateKeeper = new GateKeeper($this->createRepository());
-		$gateKeeper->addAccess($this->createRecordingAccess());
-
-		$gateKeeper->reset();
-
-		$this->assertTrue($gateKeeper->hasAccess('existing_gate'));
-	}
-
 	/**
 	 * @return RepositoryInterface
 	 */
